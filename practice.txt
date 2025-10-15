@@ -1,0 +1,12 @@
+
+// 100-200:- information  {101 first request }
+// 200-300:- successfully  {200:- ok, 201:- success}
+// 300-400:- redirect {304:- not modified}
+// 400-500:- create error || client side error {404 not found}
+// 500-600:- server side error {internal server error}
+
+// req:- client => server 
+// res:- server => client
+
+
+express.urlencoded():- express.urlencoded() is a fundamental middleware in Express.js for correctly processing URL-encoded form data submitted by clients, making it readily available in req.body for your application logic.
