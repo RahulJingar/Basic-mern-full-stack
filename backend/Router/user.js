@@ -6,6 +6,7 @@ const userController = require("../Controller/user");
 
 route.post("/create", userController.createUser);
 route.post("/insert", userController.add);
+route.patch("/reset", userController.reset);
 route.post("/login", userController.login);
 route.get("/getData", userController.getData);
 route.get("/allData", userController.allData);

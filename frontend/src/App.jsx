@@ -6,6 +6,7 @@ import Update from "./Components/Update";
 import FindOne from "./Components/FindOne";
 import Delete from "./Components/Delete";
 import Insert from "./Components/Insert";
+import Reset from "./Components/Reset";
 
 const App = () => {
   const [activeTab, setActiveTab] = useState("alldata"); 
@@ -95,6 +96,19 @@ const App = () => {
 
 
         
+         <button
+          onClick={() => setActiveTab("reset")}
+          className={`px-4 py-2 rounded-md font-semibold cursor-pointer ${
+            activeTab === "delete"
+              ? "bg-blue-500 text-white"
+              : "bg-gray-200 text-black"
+          }`}
+        >
+          Reset
+        </button>
+
+
+        
 
       </div>
 
@@ -106,6 +120,7 @@ const App = () => {
         {activeTab === "insert" && <Insert />}
         {activeTab === "FindOne" && <FindOne />}
         {activeTab === "delete" && <Delete />}
+        {activeTab === "reset" && <Reset />}
       </div>
     </div>
   );

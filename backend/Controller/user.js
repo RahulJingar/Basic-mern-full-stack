@@ -178,6 +178,36 @@ exports.update = async (req, res) => {
 //   }
 // };
 
+exports.reset = async (req, res) => {
+  const { email, oldPassword, newPassword } = req.body;
+
+  const alreadyEmail = await user.findOne({ email });
+
+  if (!alreadyEmail) {
+    return res.status(404).send({ message: "invalid user" });
+  }
+
+  const dbPassword = alreadyEmail.password;
+  const id = alreadyEmail._id;
+
+  const match = await bcrypt.compare(oldPassword, dbPassword);
+  console.log(`>>match>>>>`, match);
+
+  if (!match) {
+    return res.status(404).send({ message: "incorrect password" });
+  } else {
+    const salt = bcrypt.genSaltSync(10);
+    const hash = bcrypt.hashSync(newPassword, salt);
+
+    const data = {
+      password: hash,
+    };
+
+    const result = await user.findOneAndUpdate(id, data);
+    return res.status(202).send({ message: "password update successfully!!", result });
+  }
+};
+
 exports.calculater = async (req, res) => {
   try {
     const { a, b, c } = req.body;
