@@ -1,7 +1,7 @@
 import React from "react";
 import axios from "axios";
 import { useState } from "react";
-import { useEffect } from "react";
+import { useNavigate, Link } from "react-router-dom";
 
 const Signup = () => {
   const [name, setName] = useState("");
@@ -9,26 +9,23 @@ const Signup = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
-
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const data = {
-      name,
-      phone,
-      email,
-      password,
-    };
+    const data = { name, phone, email, password };
 
+    if(name && phone && email && password){
+      navigate('/login');
+      alert('signup successfully!!')
+    }else{
+      alert('please fill the all input')
+    }
 
     try {
-      const signup = await axios.post("http://localhost:8080/users/create",data);
+      const signup = await axios.post("http://localhost:8080/users/create", data);
       setMessage(signup.data);
       console.log("signup user:", signup.data);
-
-      if(data){
-        alert('signup successfully!!')
-      }
 
       setName("");
       setPhone("");
@@ -39,62 +36,61 @@ const Signup = () => {
     }
   };
 
-return (
-  <div className="flex justify-center">
-  
-    <form onSubmit={handleSubmit}>
-      <br /><br />
+  return (
+    <div className="flex justify-center items-center min-h-screen bg-gray-100 px-4">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white shadow-2xl rounded-3xl px-10 py-8 w-full max-w-md flex flex-col gap-5"
+      >
+        <h1 className="text-3xl font-bold text-gray-800 text-center mb-4 italic">
+          Signup User
+        </h1>
 
-      <center>
-      <h1 className="italic text-2xl">Signup User</h1>
-      <br />
-      </center>
+        <input
+          type="text"
+          placeholder="Enter Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className="border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-400 transition"
+        />
 
-      <input
-        type="text"
-        placeholder="Enter Name"
-        value={name}
-        className="border rounded-sm p-1"
-        onChange={(e) => setName(e.target.value)}
-      />
-      <br /><br />
+        <input
+          type="text"
+          placeholder="Enter Phone"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          className="border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-400 transition"
+        />
 
-      <input
-        type="text"
-        placeholder="Enter Number"
-        value={phone}
-        className="border rounded-sm p-1"
-        onChange={(e) => setPhone(e.target.value)}
-      />
-      <br /><br />
+        <input
+          type="email"
+          placeholder="Enter Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-400 transition"
+        />
 
+        <input
+          type="password"
+          placeholder="Enter Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-400 transition"
+        />
 
-      <input
-        type="email"
-        placeholder="Enter Email"
-        value={email}
-        className="border rounded-sm p-1"
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      <br /><br />
+        <button className="bg-green-500 hover:bg-green-700 text-white font-semibold py-3 rounded-xl shadow-lg transition duration-300">
+          Signup
+        </button>
 
-
-      <input
-        type="password"
-        placeholder="Enter Password"
-        value={password}
-        className="border rounded-sm p-1"
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      <br /><br />
-      <center>
-      <button className="px-5 py-2 bg-green-400 hover:bg-green-800 cursor-pointer rounded-sm">Signup</button>
-      <br />
-      </center>
-    </form>
-  </div>
-)
-
+        <Link
+          to="/login"
+          className="text-center text-blue-500 hover:text-blue-700 underline mt-2"
+        >
+          Go to Login
+        </Link>
+      </form>
+    </div>
+  );
 };
 
 export default Signup;

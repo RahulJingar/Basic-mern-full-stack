@@ -1,50 +1,74 @@
 import React, { useState } from 'react'
 import axios from 'axios';
+import { useNavigate } from 'react-router';
 
 const FindOne = () => {
-
-
-  const [id,setId] = useState('');
-  const [data,setData] = useState('');
+  const [id, setId] = useState('');
+  const [data, setData] = useState('');
+  const navigate = useNavigate();
 
   const findHandle = async (e) => {
     e.preventDefault();
-
     const findId = await axios.get(`http://127.0.0.1:8080/users/getOne/${id}`);
     setData(findId.data);
-    console.log(`>>>>>findId>>`,findId)
+    console.log('>>>>>findId>>', findId);
+  };
 
+  const backHandle = (e) => {
+    e.preventDefault();
+    navigate(-1);
   }
 
   return (
-    <div>
-      <form onSubmit={findHandle}>
-        <center>
-            <input 
-        type="text" 
-        placeholder='Enter Id'
-        value={id}
-        className='border p-1 rounded-sm'
-        onChange={(e)=>setId(e.target.value)}
-        />
-        <br /><br />
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-green-50 to-green-100 px-6 py-8">
+      
+      {/* Form Card */}
+      <form
+        onSubmit={findHandle}
+        className="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-md flex flex-col gap-5 border border-gray-100 transition-transform hover:scale-[1.01]"
+      >
+        <h2 className="text-3xl font-extrabold text-center text-green-700 mb-3 tracking-wide">
+          🔍 Find User
+        </h2>
 
-        <button className='px-5 py-2 bg-green-400 hover:bg-green-800 cursor-pointer rounded-sm'>Find</button>
-        </center>
+        <input
+          type="text"
+          placeholder="Enter User ID"
+          value={id}
+          onChange={(e) => setId(e.target.value)}
+          className="border border-gray-300 rounded-xl p-3 w-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-green-400 transition"
+        />
+
+        <button
+          className="bg-green-500 hover:bg-green-600 active:scale-95 text-white font-semibold py-3 rounded-xl shadow-md transition-all duration-300"
+        >
+          Find
+        </button>
       </form>
 
-      <div>
-          {data && 
-          <div className='border p-5 mb-5 mt-5'>
-            <h4>{`Name: ${data.name}`}</h4>
-            <h4>{`Phone: ${data.phone}`}</h4>
-            <h4>{`Email: ${data.email}`}</h4>
-            <h4>{`Password: ${data.password}`}</h4>
-          </div>}
-      </div>
+      <button
+      onClick={backHandle}
+        className="mt-6 w-full max-w-md bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-3 rounded-xl shadow transition duration-300"
+      >
+         Back
+      </button>
 
+      {/* Result Card */}
+      {data && (
+        <div className="mt-10 bg-white shadow-xl rounded-2xl p-6 w-full max-w-md border-l-4 border-green-500 transition-all duration-300">
+          <h3 className="text-2xl font-semibold text-gray-800 mb-3 text-center">
+            User Details
+          </h3>
+          <div className="space-y-2 text-gray-700">
+            <p><span className="font-semibold">Name:</span> {data.name}</p>
+            <p><span className="font-semibold">Phone:</span> {data.phone}</p>
+            <p><span className="font-semibold">Email:</span> {data.email}</p>
+            <p><span className="font-semibold">Password:</span> {data.password}</p>
+          </div>
+        </div>
+      )}
     </div>
-  )
-}
+  );
+};
 
-export default FindOne
+export default FindOne;

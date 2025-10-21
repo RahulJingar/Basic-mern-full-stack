@@ -3,6 +3,8 @@ const bcrypt = require("bcrypt");
 const moment = require("moment");
 const jwt = require("jsonwebtoken");
 const privateKey = "hjcewfbdfjkewfwemnhfvbsjd";
+const newData = require("../Model/userSchema");
+const AddToCart = require("../Model/userAddToCart");
 
 exports.createUser = async (req, res) => {
   try {
@@ -204,7 +206,137 @@ exports.reset = async (req, res) => {
     };
 
     const result = await user.findOneAndUpdate(id, data);
-    return res.status(202).send({ message: "password update successfully!!", result });
+    return res
+      .status(202)
+      .send({ message: "password update successfully!!", result });
+  }
+};
+
+exports.forget = async (req, res) => {
+  try {
+      const { email, newPassword } = req.body;
+  console.log(`>>>>>>email>>>>>>>`, email);
+  console.log(`>>>>>>>>newPassword>>>>>`, newPassword);
+
+  const alreadyEmail = await user.findOne({ email });
+  if (!alreadyEmail) {
+    return res.status(404).send({ message: "invalid user" });
+  }
+  console.log(
+    ">>>>>>>>>userPassword>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+    alreadyEmail
+  );
+  const salt = bcrypt.genSaltSync(10);
+  const hashPassword = bcrypt.hashSync(newPassword, salt);
+  console.log(`>>>>hashPassword>>>>>`, hashPassword);
+
+
+  const id = alreadyEmail._id;
+  const data = {
+    password: hashPassword,
+  };
+
+  const result = await user.findOneAndUpdate(id, data);
+  return res
+    .status(202)
+    .send({ message: "forgot password update successfully!!", result });
+  } catch (error) {
+    res.status(500).send({error: error.message});
+  }
+};
+
+
+exports.sortData = async (req, res) => {
+  try {
+    const { sort } = req.body;
+    const order = sort === "hightolow" ? -1 : 1;
+
+    const data = await newData.find().sort({ price: order });
+    console.log(`>>>data>>`,data)
+    res.status(200).json({ success: true, data });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+};
+
+exports.addToCart = async (req, res) => {
+  try {
+    const {
+      name,
+      price,
+      description,
+      category,
+      stock,
+      image,
+      Dimensions,
+      Quantity,
+      ManufacturingDate,
+      Brand,
+      Features,
+      Condition,
+      Apple,
+      Samsung,
+      Nike,
+      Local,
+      Warranty,
+      FreeDelivery,
+      EcoFriendly,
+      DiscountAvailable
+    } = req.body;
+    const item = new AddToCart({
+      name,
+      price,
+      description,
+      category,
+      stock,
+      image,
+      Dimensions,
+      Quantity,
+      ManufacturingDate,
+      Brand,
+      Features,
+      Condition,
+      Apple,
+      Samsung,
+      Nike,
+      Local,
+      Warranty,
+      FreeDelivery,
+      EcoFriendly,
+      DiscountAvailable
+    });
+    console.log(`>>item>>`, item);
+    await item.save();
+    res.status(202).send({ message: "Add to cart successfully", item });
+  } catch (error) {
+    res.status(500).send({ error: error.message });
+  }
+};
+
+exports.getCart = async (req, res) => {
+  try {
+    const items = await AddToCart.find();
+    res
+      .status(202)
+      .send({ message: "your card will be show on the UI", items });
+  } catch (error) {
+    res.status(500).status({ error: error.message });
+  }
+};
+
+
+exports.delete = async (req, res) => {
+  try {
+    const id = req.params.id;
+    console.log(`>>>>>>>>>id>>>>>>>>>>`, id);
+    const removeData = await AddToCart.findByIdAndDelete(id);
+    console.log(`>>>>>>>removeData>>>>>>`, removeData);
+    res.status(200).json({
+      isActive: "remove data",
+      data: removeData,
+    });
+  } catch (error) {
+    return res.status(500).send({ error: error.message });
   }
 };
 
