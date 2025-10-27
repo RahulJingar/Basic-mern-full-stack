@@ -19,16 +19,33 @@ const AllData = () => {
     fetchUsers();
   }, []);
 
-  const getHandle = (e) => { e.preventDefault(); navigate("/getOne"); };
-  const forgetHandle = (e) => { e.preventDefault(); navigate("/forget"); };
-  const insertHandle = (e) => { e.preventDefault(); navigate("/insert"); };
-  const resetHandle = (e) => { e.preventDefault(); navigate("/reset"); };
-  const deleteHandle = (e) => { e.preventDefault(); navigate("/delete"); };
-  const sortHandle = (e) => { e.preventDefault(); navigate("/sort"); };
+  const getHandle = (e) => {
+    e.preventDefault();
+    navigate("/getOne");
+  };
+  const forgetHandle = (e) => {
+    e.preventDefault();
+    navigate("/forget");
+  };
+  const insertHandle = (e) => {
+    e.preventDefault();
+    navigate("/insert");
+  };
+  const resetHandle = (e) => {
+    e.preventDefault();
+    navigate("/reset");
+  };
+  const deleteHandle = (e) => {
+    e.preventDefault();
+    navigate("/delete");
+  };
+  const sortHandle = (e) => {
+    e.preventDefault();
+    navigate("/sort");
+  };
 
   return (
     <div className="min-h-screen bg-gray-100 p-6">
-      
       {/* Top Buttons */}
       <div className="flex flex-wrap justify-center gap-4 mb-8">
         <button
@@ -68,28 +85,33 @@ const AllData = () => {
           Sorting Data
         </button>
 
-           <button
-          onClick={()=>navigate('/login')}
+        <button
+          onClick={() => navigate("/login")}
           className="px-6 py-2 bg-red-800 text-white font-semibold rounded-lg shadow hover:bg-purple-700 transition"
         >
           Logout
         </button>
 
-
-            <button
-          onClick={()=>navigate('/addToCart')}
+        <button
+          onClick={() => navigate("/addToCart")}
           className="px-6 py-2 bg-red-800 text-white font-semibold rounded-lg shadow hover:bg-purple-700 transition"
         >
           Add To Cart
         </button>
 
-          <button
-          onClick={()=>navigate('/newDate')}
+        <button
+          onClick={() => navigate("/bmiCalculater")}
+          className="px-6 py-2 bg-red-800 text-white font-semibold rounded-lg shadow hover:bg-purple-700 transition"
+        >
+          Bmi Calculater
+        </button>
+
+        <button
+          onClick={() => navigate("/newDate")}
           className="px-6 py-2 bg-red-800 text-white font-semibold rounded-lg shadow hover:bg-purple-700 transition"
         >
           New Date
         </button>
-
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

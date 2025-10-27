@@ -288,14 +288,7 @@ const AddToCart = () => {
               Discount Available
             </label>
           </div>
-          {/* <input
-            type="text"
-            placeholder="Condition"
-            value={product.Condition}
-            name="Condition"
-            onChange={handleChange}
-            className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-          /> */}
+   
 
            <label>
             <h1>Condition</h1>

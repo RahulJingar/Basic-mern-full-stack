@@ -76,6 +76,7 @@ const SortData = () => {
             >
               <h3 className="font-semibold text-lg mb-2">{`Id: ${item.id}`}</h3>
               <h3 className="font-semibold text-lg mb-2">{`Title: ${item.title}`}</h3>
+              <img src={item.image} width={150} />
               <p className="text-gray-500 mb-1">{`Category: ${item.category}`}</p>
               <p className="text-blue-600 font-bold">{`Price: ₹ ${item.price}`}</p>
             </div>

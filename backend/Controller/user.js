@@ -214,37 +214,29 @@ exports.reset = async (req, res) => {
 
 exports.forget = async (req, res) => {
   try {
-      const { email, newPassword } = req.body;
-  console.log(`>>>>>>email>>>>>>>`, email);
-  console.log(`>>>>>>>>newPassword>>>>>`, newPassword);
+    const { email, newPassword } = req.body;
 
-  const alreadyEmail = await user.findOne({ email });
-  if (!alreadyEmail) {
-    return res.status(404).send({ message: "invalid user" });
-  }
-  console.log(
-    ">>>>>>>>>userPassword>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
-    alreadyEmail
-  );
-  const salt = bcrypt.genSaltSync(10);
-  const hashPassword = bcrypt.hashSync(newPassword, salt);
-  console.log(`>>>>hashPassword>>>>>`, hashPassword);
+    const alreadyEmail = await user.findOne({ email });
+    if (!alreadyEmail) {
+      return res.status(404).send({ message: "invalid user" });
+    }
 
+    const salt = bcrypt.genSaltSync(10);
+    const hashPassword = bcrypt.hashSync(newPassword, salt);
 
-  const id = alreadyEmail._id;
-  const data = {
-    password: hashPassword,
-  };
+    const id = alreadyEmail._id;
+    const data = {
+      password: hashPassword,
+    };
 
-  const result = await user.findOneAndUpdate(id, data);
-  return res
-    .status(202)
-    .send({ message: "forgot password update successfully!!", result });
+    const result = await user.findOneAndUpdate(id, data);
+    return res
+      .status(202)
+      .send({ message: "forgot password update successfully!!", result });
   } catch (error) {
-    res.status(500).send({error: error.message});
+    res.status(500).send({ error: error.message });
   }
 };
-
 
 exports.sortData = async (req, res) => {
   try {
@@ -252,7 +244,7 @@ exports.sortData = async (req, res) => {
     const order = sort === "hightolow" ? -1 : 1;
 
     const data = await newData.find().sort({ price: order });
-    console.log(`>>>data>>`,data)
+    console.log(`>>>data>>`, data);
     res.status(200).json({ success: true, data });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
@@ -281,7 +273,7 @@ exports.addToCart = async (req, res) => {
       Warranty,
       FreeDelivery,
       EcoFriendly,
-      DiscountAvailable
+      DiscountAvailable,
     } = req.body;
     const item = new AddToCart({
       name,
@@ -303,7 +295,7 @@ exports.addToCart = async (req, res) => {
       Warranty,
       FreeDelivery,
       EcoFriendly,
-      DiscountAvailable
+      DiscountAvailable,
     });
     console.log(`>>item>>`, item);
     await item.save();
@@ -323,7 +315,6 @@ exports.getCart = async (req, res) => {
     res.status(500).status({ error: error.message });
   }
 };
-
 
 exports.delete = async (req, res) => {
   try {
@@ -384,6 +375,21 @@ exports.dob = async (req, res) => {
     const final = date.diff(now, "days");
     console.log(`diffrences: `, final);
     res.status(202).json(final);
+  } catch (error) {
+    res.status(500).send({ error: error.message });
+  }
+};
+
+exports.bmi = async (req, res) => {
+  try {
+    const { height, weight } = req.body;
+
+    const heightInMeter = height / 100;
+    const bmiCalculate = weight / (heightInMeter * heightInMeter);
+
+    console.log(">>>>>bmi>>", bmiCalculate);
+
+    res.status(202).send(bmiCalculate.toFixed(2));
   } catch (error) {
     res.status(500).send({ error: error.message });
   }

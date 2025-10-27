@@ -11,6 +11,7 @@ import Delete from './Components/Delete';
 import SortData from "./Components/SortData";
 import AddToCart from "./Components/AddToCart";
 import NewDate from "./Components/NewDate";
+import BmiCalculater from "./Components/BmiCalculater";
 
 const App = () => {
   return (
@@ -24,6 +25,7 @@ const App = () => {
           <Route path="/forget" element={<Forget />} />
           <Route path="/insert" element={<Insert />} />
           <Route path="/reset" element={<Reset />} />
+          <Route path="/bmiCalculater" element={<BmiCalculater/>} />
           <Route path="/delete" element={<Delete />} />
           <Route path="/sort" element={<SortData />} />
           <Route path="/addToCart" element={<AddToCart />} />

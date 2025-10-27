@@ -24,5 +24,6 @@ route.put("/update", userController.update);
 route.post("/calculater", userController.calculater);
 route.post("/otp", userController.otp);
 route.post("/dob", userController.dob);
+route.post("/bmi", userController.bmi);
 
 module.exports = route;
