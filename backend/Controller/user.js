@@ -57,7 +57,7 @@ exports.login = async (req, res) => {
   if (!match) {
     return res.status(404).send({ message: "incorrect password" });
   } else {
-    const token = jwt.sign({ email }, privateKey);
+    const token = jwt.sign({ email }, privateKey, {expiresIn: "7d"});
     return res.status(201).send({ message: "user login successfully", token });
   }
 };
