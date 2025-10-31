@@ -1,5 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
+
 
 const AddToCart = () => {
   const [product, setProduct] = useState({
@@ -24,6 +26,7 @@ const AddToCart = () => {
 
   const [data, setData] = useState([]);
   const [showCart, setShowCart] = useState(false);
+  const navigate = useNavigate();
 
   const addToCartHandle = async (e) => {
     e.preventDefault();
@@ -32,7 +35,7 @@ const AddToCart = () => {
       product
     );
     setData((prev) => [...prev, addToCartApi.data.item]);
-    console.log(`>`, data);
+    console.log(`>>>>>>data>>`, data);
 
     setShowCart(false);
     setProduct({
@@ -335,6 +338,11 @@ const AddToCart = () => {
           <button className="mt-4 bg-green-500 hover:bg-green-700 text-white font-semibold py-3 rounded-lg shadow transition">
             Submit
           </button>
+
+        <button 
+        onClick={()=>navigate(-1)}
+        className="px-5 py-2 bg-red-400 hover:bg-red-800 cursor-pointer rounded-sm">Back</button>
+
         </form>
       )}
     </div>

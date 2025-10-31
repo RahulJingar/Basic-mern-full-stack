@@ -1,4 +1,4 @@
-const user = require("../Model/user");
+const user = require("../Model/userModel");
 const bcrypt = require("bcrypt");
 const moment = require("moment");
 const jwt = require("jsonwebtoken");
@@ -9,6 +9,7 @@ const AddToCart = require("../Model/userAddToCart");
 exports.createUser = async (req, res) => {
   try {
     const { name, phone, email, password } = req.body;
+    console.log(req.body.name);
     if (!(name && phone && email && password)) {
       return res.status(400).json({ message: "All fields are required" });
     }
@@ -57,7 +58,7 @@ exports.login = async (req, res) => {
   if (!match) {
     return res.status(404).send({ message: "incorrect password" });
   } else {
-    const token = jwt.sign({ email }, privateKey, {expiresIn: "7d"});
+    const token = jwt.sign({ email }, privateKey, { expiresIn: "7d" });
     return res.status(201).send({ message: "user login successfully", token });
   }
 };
@@ -97,6 +98,7 @@ exports.getData = async (req, res) => {
 };
 
 exports.allData = async (req, res) => {
+  console.log(`>>>>>>>req.userDetails`, req.userDetail);
   try {
     const getData = await user.find();
     console.log(`>>>>getData>>>>>`, getData);

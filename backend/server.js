@@ -21,8 +21,11 @@ mongoose
 // })
 
 const userRoutes = require("./Router/user");
+const productRoutes = require("./Router/product");
+
 
 app.use("/users", userRoutes);
+app.use("/product",productRoutes);
 
 // const userSchema = new mongoose.Schema({
 //   name: {
